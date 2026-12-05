@@ -746,6 +746,179 @@
       word-break: break-word;
     }
 
+    /* Payment Mode & UPI QR Box */
+    .pay-section {
+      margin: 6px 0 14px;
+    }
+
+    .pay-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .pay-option {
+      border: 1.5px solid #ded6ce;
+      background: #fffdfb;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .pay-option:hover {
+      border-color: var(--forest);
+    }
+
+    .pay-option.active {
+      background: #edf7ee;
+      border-color: var(--forest);
+      box-shadow: 0 3px 10px rgba(27, 94, 32, 0.12);
+    }
+
+    .pay-option strong {
+      display: block;
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+
+    .pay-option span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .upi-panel {
+      margin-top: 12px;
+      background: #f8fbf8;
+      border: 1.5px solid #bfe0c3;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .upi-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d9ebd9;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .upi-summary-bar .pay-now-amt {
+      color: var(--forest);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .upi-summary-bar .cod-bal {
+      color: #8a4b08;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid #dce8dd;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .qr-frame img {
+      width: 176px;
+      height: 176px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-apps-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+    }
+
+    .upi-id-pill {
+      background: #ffffff;
+      border: 1px dashed #9fc5a3;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--ink);
+      user-select: all;
+    }
+
+    .copy-upi-btn {
+      border: 1px solid var(--forest);
+      background: #ffffff;
+      color: var(--forest);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-upi-btn:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .upi-app-link {
+      display: inline-block;
+      width: 100%;
+      background: #1a56db;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      transition: background 0.18s ease;
+    }
+
+    .upi-app-link:hover {
+      background: #1648b8;
+    }
+
+    .utr-field-wrap {
+      text-align: left;
+    }
+
+    .utr-field-wrap input {
+      margin-bottom: 2px;
+      background: #ffffff;
+    }
+
     .submit {
       width: 100%;
       padding: 15px;
@@ -816,6 +989,7 @@
       section { padding: 48px 18px; }
       .gen-grid, .menu-grid { grid-template-columns: 1fr; }
       .food-img-wrap { height: 180px; }
+      .pay-modes { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -973,12 +1147,58 @@
               <div class="loc-status" id="locStatus">Optional: Attach your live GPS map pin so delivery is faster.</div>
             </div>
 
+            <div class="pay-section">
+              <label>Payment Option</label>
+              <div class="pay-modes" role="radiogroup" aria-label="Select payment mode">
+                <button class="pay-option active" data-mode="full" onclick="setPaymentMode('full')" type="button">
+                  <strong>Full Online</strong>
+                  <span>100% UPI / QR</span>
+                </button>
+                <button class="pay-option" data-mode="half" onclick="setPaymentMode('half')" type="button">
+                  <strong>Half Advance</strong>
+                  <span>50% Now + 50% COD</span>
+                </button>
+                <button class="pay-option" data-mode="cod" onclick="setPaymentMode('cod')" type="button">
+                  <strong>Cash on Delivery</strong>
+                  <span>Pay 100% on Arrival</span>
+                </button>
+              </div>
+
+              <div class="upi-panel" id="upiPanel">
+                <div class="upi-summary-bar">
+                  <div>
+                    <div class="hint" style="margin:0">Pay Online Now</div>
+                    <div class="pay-now-amt" id="payNowAmount">₹0</div>
+                  </div>
+                  <div class="cod-bal" id="balanceDueText">Balance on Delivery: ₹0</div>
+                </div>
+
+                <div class="qr-frame">
+                  <img id="upiQrImg" alt="Scan UPI QR Code to pay MoonLight Burgers" src="https://placehold.co/220x220/ffffff/17120f?text=Add+Items+For+QR" />
+                  <span class="qr-apps-hint">Scan with GPay • PhonePe • Paytm • BHIM</span>
+                </div>
+
+                <div class="upi-id-row">
+                  <span>UPI ID:</span>
+                  <code class="upi-id-pill" id="upiIdDisplay">9824557353@upi</code>
+                  <button class="copy-upi-btn" id="copyUpiBtn" onclick="copyUpiId()" type="button">Copy UPI ID</button>
+                </div>
+
+                <a class="upi-app-link" id="upiAppLink" href="#">📲 Pay ₹0 via UPI App</a>
+
+                <div class="utr-field-wrap">
+                  <label for="utrInput">UPI Transaction ID / UTR (optional)</label>
+                  <input id="utrInput" maxlength="24" placeholder="Enter last 4-12 digits of UPI Ref / UTR after paying" type="text" />
+                </div>
+              </div>
+            </div>
+
             <label for="notes">Extra instructions / items to skip</label>
             <textarea id="notes" placeholder="Please tell if you don't want anything in burger while placing the order." rows="2"></textarea>
 
             <button class="submit" type="submit">ORDER ON WHATSAPP (9824557353) ↗</button>
             <div class="status-msg" id="statusMsg" role="status"></div>
-            <p class="hint">WhatsApp opens with your complete order, map pin (if shared), and customisation note ready to send.</p>
+            <p class="hint">WhatsApp opens with your complete order, payment mode, map pin (if shared), and customisation note ready to send.</p>
           </form>
         </div>
       </div>
@@ -992,6 +1212,8 @@
 
   <script>
     var WHATSAPP_NUMBER = "919824557353";
+    var UPI_ID = "maishakadri410@oksbi";
+    var UPI_PAYEE_NAME = "MoonLight Burgers";
 
     var CATEGORIES = [
       {
@@ -1185,9 +1407,129 @@
     var cart = {};
     var activeCategory = "all";
     var sharedLocation = null;
+    var paymentMode = "full"; // 'full' | 'half' | 'cod'
 
     function money(n) {
       return "₹" + Number(n || 0);
+    }
+
+    function getPaymentBreakdown(total) {
+      var cleanTotal = Math.max(0, Math.round(Number(total || 0)));
+      if (paymentMode === "half") {
+        var halfPay = Math.round(cleanTotal / 2);
+        return {
+          mode: "half",
+          label: "Half Advance Online (50%)",
+          payNow: halfPay,
+          balance: Math.max(0, cleanTotal - halfPay)
+        };
+      }
+      if (paymentMode === "cod") {
+        return {
+          mode: "cod",
+          label: "Cash on Delivery (COD)",
+          payNow: 0,
+          balance: cleanTotal
+        };
+      }
+      return {
+        mode: "full",
+        label: "Full Online Payment (100%)",
+        payNow: cleanTotal,
+        balance: 0
+      };
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      var buttons = document.querySelectorAll(".pay-option");
+      buttons.forEach(function(btn) {
+        if (btn.getAttribute("data-mode") === mode) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      updatePaymentUi();
+    }
+
+    function updatePaymentUi() {
+      var summary = getCartSummary();
+      var breakdown = getPaymentBreakdown(summary.total);
+
+      var upiPanel = document.getElementById("upiPanel");
+      var payNowEl = document.getElementById("payNowAmount");
+      var balanceEl = document.getElementById("balanceDueText");
+      var qrImg = document.getElementById("upiQrImg");
+      var upiLink = document.getElementById("upiAppLink");
+      var upiIdEl = document.getElementById("upiIdDisplay");
+
+      if (upiIdEl) upiIdEl.textContent = UPI_ID;
+      if (!upiPanel) return;
+
+      if (breakdown.mode === "cod") {
+        upiPanel.style.display = "none";
+        return;
+      }
+
+      upiPanel.style.display = "block";
+      if (payNowEl) payNowEl.textContent = money(breakdown.payNow);
+      if (balanceEl) {
+        balanceEl.textContent = breakdown.balance > 0
+          ? "Balance on Delivery: " + money(breakdown.balance)
+          : "No balance due on delivery";
+      }
+
+      var noteText = breakdown.mode === "half"
+        ? "MoonLight Burgers 50% Advance"
+        : "MoonLight Burgers Full Order";
+
+      var upiUri =
+        "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
+        "&pn=" + encodeURIComponent(UPI_PAYEE_NAME) +
+        "&am=" + encodeURIComponent(breakdown.payNow.toFixed(2)) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent(noteText);
+
+      if (upiLink) {
+        upiLink.href = upiUri;
+        upiLink.textContent = breakdown.payNow > 0
+          ? "📲 Pay " + money(breakdown.payNow) + " via UPI App"
+          : "📲 Add items above to pay via UPI App";
+      }
+
+      if (qrImg) {
+        if (breakdown.payNow > 0) {
+          qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(upiUri);
+          qrImg.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/220x220/ffffff/17120f?text=" + encodeURIComponent("UPI: " + UPI_ID + "\nPay " + money(breakdown.payNow));
+          };
+        } else {
+          qrImg.src = "https://placehold.co/220x220/ffffff/17120f?text=Add+Items+For+QR";
+        }
+      }
+    }
+
+    function copyUpiId() {
+      var btn = document.getElementById("copyUpiBtn");
+      var tempInput = document.createElement("input");
+      tempInput.value = UPI_ID;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        if (btn) {
+          btn.textContent = "✓ Copied!";
+          setTimeout(function() { btn.textContent = "Copy UPI ID"; }, 2000);
+        }
+      } catch (e) {
+        setStatus("UPI ID: " + UPI_ID);
+      }
+      document.body.removeChild(tempInput);
     }
 
     function escapeHtml(str) {
@@ -1386,6 +1728,7 @@
       if (summary.lines.length === 0) {
         cartEl.innerHTML = '<p class="hint">Your cart is empty. Add any burger, snack, or extra from the menu.</p>';
         totalEl.textContent = money(0);
+        updatePaymentUi();
         return;
       }
 
@@ -1407,9 +1750,10 @@
       }).join("");
 
       totalEl.textContent = money(summary.total);
+      updatePaymentUi();
     }
 
-    function buildWhatsAppMessage(customer, phone, address, notes, summary, loc) {
+    function buildWhatsAppMessage(customer, phone, address, notes, summary, loc, breakdown, utr) {
       var lines = [
         "🌙 *MOONLIGHT BURGERS — NEW ORDER*",
         "_100% Fresh_",
@@ -1423,6 +1767,18 @@
 
       lines.push("");
       lines.push("*Total Amount:* " + money(summary.total));
+      lines.push("*Payment Option:* " + breakdown.label);
+
+      if (breakdown.mode !== "cod") {
+        lines.push("*Payable Online Amount:* " + money(breakdown.payNow) + " (via UPI: " + UPI_ID + ")");
+        lines.push("*Balance on Delivery:* " + money(breakdown.balance));
+        if (utr) {
+          lines.push("*UPI Transaction ID / UTR:* " + utr);
+        }
+      } else {
+        lines.push("*Balance on Delivery:* " + money(breakdown.balance));
+      }
+
       lines.push("");
       lines.push("*Customer:* " + customer);
       lines.push("*Phone:* " + phone);
@@ -1445,6 +1801,7 @@
       renderMenu();
       renderCart();
       updateLocationUi();
+      updatePaymentUi();
 
       var form = document.getElementById("orderForm");
       if (form) {
@@ -1461,8 +1818,11 @@
           var phone = document.getElementById("phone").value.trim();
           var address = document.getElementById("address").value.trim();
           var notes = document.getElementById("notes").value.trim();
+          var utrInput = document.getElementById("utrInput");
+          var utr = utrInput ? utrInput.value.trim() : "";
+          var breakdown = getPaymentBreakdown(summary.total);
 
-          var message = buildWhatsAppMessage(customer, phone, address, notes, summary, sharedLocation);
+          var message = buildWhatsAppMessage(customer, phone, address, notes, summary, sharedLocation, breakdown, utr);
           var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 
           setStatus("Opening WhatsApp to send your order to 9824557353...");
