@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MoonLight Burgers — 100% Fresh Veg Burgers, Non-Veg Burgers, Snacks & Extras. Starts from 1st December. Order now on WhatsApp: 9824557353." />
+  <title>MoonLight Burgers — 100% Fresh • Order on WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest-deep: #0b2e16;
+      --forest-green: #135d28;
+      --fresh-green: #1e8238;
+      --night-ink: #141210;
+      --cream: #fffaf2;
+      --card-bg: #ffffff;
+      --gold: #ffd23f;
+      --gold-warm: #ffc107;
+      --red-badge: #d91e2a;
+      --orange: #ff6b2c;
+      --muted: #5f5852;
+      --border: #eadfce;
+      --wa-green: #20b85a;
+      --wa-dark: #189948;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 10px 28px rgba(15, 23, 18, 0.08);
+      --shadow-card: 0 14px 34px rgba(15, 23, 18, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--night-ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Top Promo Ticker */
+    .top-ticker {
+      background: linear-gradient(90deg, var(--red-badge), #b5141f, var(--red-badge));
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-ticker span.pill {
+      background: var(--gold);
+      color: var(--night-ink);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 46, 22, 0.96);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5vw;
+      border-bottom: 2px solid rgba(255, 210, 63, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #ffe680 0%, #ffb703 65%, #141210 66%);
+      border: 2px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .brand-sub {
+      display: inline-block;
+      background: var(--red-badge);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav a.nav-link {
+      color: #f4f7f4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a.nav-link:hover {
+      color: var(--gold);
+    }
+
+    .call-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(255, 210, 63, 0.4);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .call-chip:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .cart-chip {
+      background: var(--gold);
+      color: var(--night-ink);
+      border: 0;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(255, 210, 63, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .cart-chip:hover {
+      background: #ffe066;
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--red-badge);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 75% 30%, #1f8a3b 0%, #104e22 48%, #082310 100%);
+      color: #ffffff;
+      padding: 54px 6vw 68px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .fresh-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px dashed rgba(255, 210, 63, 0.7);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+      line-height: 1.02;
+      margin: 0 0 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .highlight-yellow {
+      color: var(--gold);
+      display: inline-block;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #e4f3e7;
+      max-width: 540px;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--night-ink);
+      text-decoration: none;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #ffe066;
+      transform: translateY(-2px);
+    }
+
+    .btn-call-hero {
+      background: var(--red-badge);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-call-hero:hover {
+      background: #c11722;
+      transform: translateY(-2px);
+    }
+
+    .age-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .age-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f3faf4;
+    }
+
+    /* Hero Visual Collage */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .hero-photo-main {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 210, 63, 0.65);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+      min-height: 360px;
+      background: #1c3a24;
+    }
+
+    .hero-photo-main img,
+    .hero-photo-sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-photo-sub {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      height: 173px;
+      background: #1c3a24;
+    }
+
+    .photo-caption-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(15, 20, 16, 0.82);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fresh-floating-badge {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      background: var(--gold);
+      color: var(--night-ink);
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 10px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.1;
+      text-align: center;
+      transform: rotate(6deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+    }
+
+    /* Section Base */
+    section {
+      padding: 64px 6vw;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--night-ink);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 4px 0 10px;
+      color: var(--forest-deep);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Happy Customers Across All Ages Section */
+    .ages-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .age-card {
+      background: var(--cream);
+      border: 2px dashed #d5c7b2;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .age-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--fresh-green);
+    }
+
+    .age-photo {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+      background: #e9dfd1;
+    }
+
+    .age-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .age-card:hover .age-photo img {
+      transform: scale(1.05);
+    }
+
+    .age-group-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--forest-deep);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .age-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .age-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.22rem;
+      color: var(--forest-deep);
+    }
+
+    .age-body p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .age-pick {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .age-pick button {
+      background: var(--red-badge);
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .age-pick button:hover {
+      background: #b5141f;
+    }
+
+    /* Menu Section (Flyer-Inspired Aesthetic) */
+    .menu-section {
+      background: linear-gradient(180deg, #f3faf4 0%, var(--cream) 100%);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      border: 2px solid #d7e3d9;
+      background: #ffffff;
+      color: var(--forest-deep);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--fresh-green);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--forest-green);
+      color: #ffffff;
+      border-color: var(--forest-green);
+      box-shadow: 0 6px 16px rgba(19, 93, 40, 0.25);
+    }
+
+    /* Flyer Custom Note Banner */
+    .note-banner {
+      max-width: 820px;
+      margin: 0 auto 34px;
+      background: #ffffff;
+      border: 2.5px dashed var(--fresh-green);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-label {
+      background: var(--gold);
+      color: var(--night-ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .note-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--night-ink);
+    }
+
+    .category-block {
+      margin-bottom: 42px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #cfe0d2;
+    }
+
+    .category-title-pill {
+      background: var(--gold);
+      color: var(--night-ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(255, 210, 63, 0.35);
+    }
+
+    .category-sub {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 2px dashed #dce7de;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--fresh-green);
+    }
+
+    .menu-card-img {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe9c2, #ffd07b);
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-card-img img {
+      transform: scale(1.06);
+    }
+
+    /* Indian FSSAI Veg / Non-Veg Icon */
+    .diet-mark {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 24px;
+      height: 24px;
+      background: #ffffff;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .diet-mark.veg {
+      border: 2px solid #15803d;
+    }
+
+    .diet-mark.veg::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #15803d;
+    }
+
+    .diet-mark.nonveg {
+      border: 2px solid #b91c1c;
+    }
+
+    .diet-mark.nonveg::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 10px solid #b91c1c;
+    }
+
+    .card-highlight-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: var(--night-ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .menu-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-card-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      color: var(--night-ink);
+    }
+
+    .menu-card-body p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Red Price Pill matching Flyer */
+    .price-pill {
+      background: var(--red-badge);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.08rem;
+      padding: 6px 15px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .add-btn {
+      border: 0;
+      background: var(--forest-deep);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--fresh-green);
+    }
+
+    .add-btn:active {
+      transform: scale(0.95);
+    }
+
+    .add-btn.flashed {
+      background: var(--wa-green);
+    }
+
+    /* Order on WhatsApp Section */
+    .order-section {
+      background: radial-gradient(circle at 20% 20%, #154e25 0%, #0a2813 65%, #071b0d 100%);
+      color: #ffffff;
+    }
+
+    .order-section .section-head h2 {
+      color: #ffffff;
+    }
+
+    .order-section .section-head p {
+      color: #cfe4d3;
+    }
+
+    .order-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .cart-card,
+    .checkout-card {
+      background: #ffffff;
+      color: var(--night-ink);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .cart-card h3,
+    .checkout-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--forest-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eee6da;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .qty-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #d8cbb8;
+      background: var(--cream);
+      color: var(--night-ink);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--gold);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      margin-top: 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--forest-deep);
+    }
+
+    .quick-extras {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px dashed #e6dccd;
+    }
+
+    .quick-extras-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .extra-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .extra-chip {
+      background: #fff6e0;
+      border: 1px solid #f0d799;
+      color: var(--night-ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .extra-chip:hover {
+      background: var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--night-ink);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dcd0bf;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.94rem;
+      background: #fffdf9;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--fresh-green);
+      box-shadow: 0 0 0 3px rgba(30, 130, 56, 0.15);
+    }
+
+    .wa-submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(32, 184, 90, 0.3);
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .wa-submit-btn:hover {
+      background: var(--wa-dark);
+    }
+
+    .wa-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .direct-call-box {
+      margin-top: 14px;
+      background: #fff3f3;
+      border: 1.5px solid #f7c5c8;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .direct-call-box a {
+      background: var(--red-badge);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background: #07190c;
+      color: #cfe0d2;
+      padding: 36px 6vw;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .footer-phone {
+      display: inline-block;
+      margin: 10px 0;
+      background: var(--red-badge);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--forest-deep);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* WhatsApp Order Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 12, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: var(--night-ink);
+      border-radius: 24px;
+      max-width: 470px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      color: var(--forest-deep);
+    }
+
+    .wa-preview-box {
+      background: #e8ffdc;
+      border: 1.5px solid #b5e69f;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      line-height: 1.48;
+      color: #122916;
+      margin: 14px 0;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .btn-close {
+      border: 1.5px solid #d8cbb8;
+      background: var(--cream);
+      color: var(--night-ink);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wa-launch {
+      border: 0;
+      background: var(--wa-green);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-wa-launch:hover {
+      background: var(--wa-dark);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .ages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav a.nav-link {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header {
+        padding: 11px 14px;
+      }
+
+      .brand-title {
+        font-size: 1.08rem;
+      }
+
+      .call-chip span.num-text {
+        display: none;
+      }
+
+      .hero {
+        padding: 38px 16px 50px;
+      }
+
+      .hero-visual {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-main {
+        min-height: 250px;
+      }
+
+      .hero-side-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-photo-sub {
+        height: 140px;
+      }
+
+      section {
+        padding: 46px 16px;
+      }
+
+      .ages-grid,
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .note-banner {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Launch & Freshness Bar -->
+  <div class="top-ticker">
+    <span class="pill">100% Fresh</span>
+    <span>📅 Starts from 1st December • Order Hot &amp; Fresh Burgers Now!</span>
+    <span>📞 Call / WhatsApp: <strong>9824557353</strong></span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <a href="#" class="brand">
+      <div class="brand-emblem" aria-hidden="true">🍔</div>
+      <div class="brand-text">
+        <span class="brand-title">MoonLight</span>
+        <span class="brand-sub">Burgers</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#every-age" class="nav-link">For Every Age</a>
+      <a href="#menu" class="nav-link">Full Menu</a>
+      <a href="tel:9824557353" class="call-chip" aria-label="Call MoonLight Burgers at 9824557353">
+        📞 <span class="num-text">9824557353</span>
+      </a>
+      <a href="#order" class="cart-chip">
+        🛒 Order <span class="cart-badge" id="headerCartCount">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="fresh-stamp">
+            <span>🌿 100% FRESH INGREDIENTS</span>
+            <span>•</span>
+            <span>📅 STARTS FROM 1ST DECEMBER</span>
+          </div>
+          <h1>
+            Big Smiles &amp; Juicy Bites for <span class="highlight-yellow">Every Generation!</span>
+          </h1>
+          <p class="lead">
+            From kid-friendly <strong>Cheese Burst</strong> burgers and college-gang <strong>Fire Chicken</strong> feasts to hearty <strong>Shakahari</strong> &amp; <strong>Tikka</strong> classics for the whole family—crafted fresh to order at MoonLight Burgers.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn-primary">🍔 Explore Full Menu ↓</a>
+            <a href="tel:9824557353" class="btn-call-hero">📞 Order Now: 9824557353</a>
+          </div>
+
+          <div class="age-pills">
+            <span class="age-pill">🧒 Kids: Cheese Burst &amp; Fries</span>
+            <span class="age-pill">🎓 Teens: Fire Chicken &amp; Schezwan</span>
+            <span class="age-pill">👨‍👩‍👧‍👦 Families: Shakahari &amp; Tikka</span>
+          </div>
+        </div>
+
+        <!-- Visual Collage: Gourmet Burger + Happy Customers -->
+        <div class="hero-visual">
+          <div class="fresh-floating-badge">100%<br />FRESH!</div>
+
+          <div class="hero-photo-main">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+              alt="Loaded double cheese and crispy patty burger from MoonLight Burgers"
+              onerror="this.src='https://placehold.co/600x700/135d28/ffd23f?text=MoonLight+Burgers'"
+            />
+            <div class="photo-caption-tag">
+              <span>🔥 Freshly Grilled to Order</span>
+              <span style="color:#ffd23f;">From ₹100</span>
+            </div>
+          </div>
+
+          <div class="hero-side-stack">
+            <div class="hero-photo-sub">
+              <img
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80"
+                alt="Happy young friends smiling and enjoying burgers together"
+                onerror="this.src='https://placehold.co/400x300/ff6b2c/ffffff?text=Friends+Love+It'"
+              />
+              <div class="photo-caption-tag">
+                <span>🎓 Squad Hangouts</span>
+              </div>
+            </div>
+
+            <div class="hero-photo-sub">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+                alt="Happy family and kids enjoying fresh burgers and fries"
+                onerror="this.src='https://placehold.co/400x300/d91e2a/ffffff?text=Family+Feast'"
+              />
+              <div class="photo-caption-tag">
+                <span>👨‍👩‍👧‍👦 Kids &amp; Family</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Happy Customers Across All Age Groups -->
+    <section class="ages-section" id="every-age">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Loved by All Ages</span>
+          <h2>Cravings Made for Every Generation</h2>
+          <p>Whether you're 7 or 70, we have a signature burger tailored to your taste buds and spice comfort.</p>
+        </div>
+
+        <div class="ages-grid">
+          <!-- Kids -->
+          <article class="age-card">
+            <div class="age-photo">
+              <span class="age-group-badge">🧒 Little Champions</span>
+              <img
+                src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80"
+                alt="Happy kid smiling while enjoying a soft cheesy burger"
+                onerror="this.src='https://placehold.co/500x350/ffd23f/141210?text=Kids+Love+Cheese+Burst'"
+              />
+            </div>
+            <div class="age-body">
+              <h3>Kids' Cheesy Joy</h3>
+              <p>Soft pillowy buns, oozing melted cheese, and mild salsa—zero harsh spice, 100% happy smiles.</p>
+              <div class="age-pick">
+                <span>Cheese Burst - Kids (₹200)</span>
+                <button type="button" onclick="quickAddByName('Cheese Burst - Kids Burger')">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Teens & College Students -->
+          <article class="age-card">
+            <div class="age-photo">
+              <span class="age-group-badge">🎓 Teens &amp; Students</span>
+              <img
+                src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80"
+                alt="Young college friends laughing and eating burgers together"
+                onerror="this.src='https://placehold.co/500x350/ff6b2c/ffffff?text=Teens+and+Students'"
+              />
+            </div>
+            <div class="age-body">
+              <h3>Bold Spice &amp; Crunch</h3>
+              <p>Fiery Schezwan Paneer, smoky Fire Chicken, and pocket-friendly Ande Ka Funda for evening hangouts.</p>
+              <div class="age-pick">
+                <span>Fire Chicken (₹150)</span>
+                <button type="button" onclick="quickAddByName('Fire Chicken')">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Working Adults -->
+          <article class="age-card">
+            <div class="age-photo">
+              <span class="age-group-badge">💼 Working Adults</span>
+              <img
+                src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80"
+                alt="Happy young professional enjoying a gourmet tandoori chicken burger"
+                onerror="this.src='https://placehold.co/500x350/135d28/ffffff?text=Gourmet+Cravings'"
+              />
+            </div>
+            <div class="age-body">
+              <h3>Tandoori &amp; Gourmet Hits</h3>
+              <p>Rich marinated Tikka The Burger and creamy Russian Chicken—packed with real veggies and bold sauces.</p>
+              <div class="age-pick">
+                <span>Tikka The Burger (₹130)</span>
+                <button type="button" onclick="quickAddByName('Tikka The Burger')">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Families & Elders -->
+          <article class="age-card">
+            <div class="age-photo">
+              <span class="age-group-badge">👨‍👩‍👧‍👦 Families &amp; Elders</span>
+              <img
+                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80"
+                alt="Smiling family enjoying fresh veg burgers and crispy snacks together"
+                onerror="this.src='https://placehold.co/500x350/d91e2a/ffffff?text=Family+Favorites'"
+              />
+            </div>
+            <div class="age-body">
+              <h3>Classic &amp; Customizable</h3>
+              <p>Fresh Shakahari veggie patties and creamy Coleslaw burgers—customized without onion or spice on request.</p>
+              <div class="age-pick">
+                <span>Shakahari (₹100)</span>
+                <button type="button" onclick="quickAddByName('Shakahari')">+ Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full MoonLight Burgers Menu -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">100% Fresh Menu</span>
+          <h2>MoonLight Burgers Menu</h2>
+          <p>Tap any category to filter or add your favorite burgers, crispy snacks, and extras straight to your WhatsApp order.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="filter-btn active" data-filter="all">🍽️ All Items (16)</button>
+          <button type="button" class="filter-btn" data-filter="veg">🟢 Veg Burger (6)</button>
+          <button type="button" class="filter-btn" data-filter="nonveg">🔺 Non Veg Burger (5)</button>
+          <button type="button" class="filter-btn" data-filter="snacks">🍟 Snacks (2)</button>
+          <button type="button" class="filter-btn" data-filter="extras">🧀 Extras (3)</button>
+        </div>
+
+        <!-- Official Menu Customization Note Banner -->
+        <div class="note-banner">
+          <span class="note-label">📌 Note</span>
+          <span class="note-text">Please tell if you don&apos;t want anything in burger while placing the order.</span>
+        </div>
+
+        <!-- Dynamic Menu Container -->
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Cart & WhatsApp Order Section -->
+    <section class="order-section" id="order">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Fast &amp; Fresh Delivery</span>
+          <h2>Place Your Order on WhatsApp</h2>
+          <p>Review your items, mention any ingredients you want excluded, and send your order directly to MoonLight Burgers.</p>
+        </div>
+
+        <div class="order-grid">
+          <!-- Left: Live Order Cart -->
+          <div class="cart-card">
+            <h3>
+              <span>🛒 Your Order</span>
+              <span style="font-size:0.85rem;color:var(--fresh-green);" id="cartItemCountLabel">0 items</span>
+            </h3>
+
+            <div id="cartItemsList">
+              <p class="hint">Your cart is empty. Pick your favorite burgers or snacks from the menu above!</p>
+            </div>
+
+            <div class="cart-total-row">
+              <span>Grand Total</span>
+              <span id="cartTotalAmount">₹0</span>
+            </div>
+
+            <!-- One-Click Extras Add-ons -->
+            <div class="quick-extras">
+              <div class="quick-extras-title">⚡ Quick Add-On Extras</div>
+              <div class="extra-chips">
+                <button type="button" class="extra-chip" onclick="quickAddByName('Cheese Patty')">+ Cheese Patty (₹60)</button>
+                <button type="button" class="extra-chip" onclick="quickAddByName('Sauce')">+ Extra Sauce (₹45)</button>
+                <button type="button" class="extra-chip" onclick="quickAddByName('Egg')">+ Extra Egg (₹45)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Customer Details & Customization Form -->
+          <div class="checkout-card">
+            <h3>📋 Delivery &amp; Custom Note</h3>
+            <form id="whatsappOrderForm">
+              <div class="form-group">
+                <label for="custName">Your Name *</label>
+                <input type="text" id="custName" required placeholder="Enter your full name" />
+              </div>
+
+              <div class="form-group">
+                <label for="custPhone">Contact Number *</label>
+                <input type="tel" id="custPhone" required inputmode="numeric" pattern="[0-9+ -]{10,15}" placeholder="Enter your 10-digit mobile number" />
+              </div>
+
+              <div class="form-group">
+                <label for="custAddress">Delivery Address *</label>
+                <textarea id="custAddress" rows="2" required placeholder="House/Flat No., Street, Landmark, Area"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="custNotes">Burger Customization / Note (Optional)</label>
+                <textarea id="custNotes" rows="2" placeholder="e.g., No onion, less spicy, extra cheese, cut in half..."></textarea>
+              </div>
+
+              <button type="submit" class="wa-submit-btn">
+                💬 SEND ORDER ON WHATSAPP ↗
+              </button>
+
+              <div class="direct-call-box">
+                <span>Prefer ordering by phone call?</span>
+                <a href="tel:9824557353">📞 9824557353</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">🌙 MoonLight Burgers</div>
+    <p style="margin:4px 0;font-size:0.9rem;">100% Fresh Veg &amp; Non-Veg Burgers • Snacks • Extras • Starts from 1st December</p>
+    <a href="tel:9824557353" class="footer-phone">📞 Order Now: 9824557353</a>
+    <p style="margin:10px 0 0;font-size:0.78rem;opacity:0.8;">Note: Please tell if you don&apos;t want anything in burger while placing the order.</p>
+  </footer>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- WhatsApp Order Preview Modal -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <h3 id="modalHeading">WhatsApp Order Ready!</h3>
+      <p id="modalSubtext" class="hint" style="margin:0;">Preview your message below or tap Open WhatsApp to send it directly to 9824557353:</p>
+      <div id="waMessagePreview" class="wa-preview-box"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close" id="closeModalBtn">Close</button>
+        <a id="launchWaAnchor" class="btn-wa-launch" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Official MoonLight Burgers WhatsApp Number
+    var WHATSAPP_NUMBER = '919824557353';
+
+    // Exact Menu Data from MoonLight Burgers Flyer with Distinct High-Res Burger & Food Photography
+    var MENU_ITEMS = [
+      // 1. Veg Burger (6 items)
+      {
+        id: 101,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Shakahari',
+        price: 100,
+        desc: 'Crispy veggie patty with spicy sauce, onion, tomato, lettuce.',
+        tag: 'Classic Veg',
+        image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 102,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Spicy Paneer',
+        price: 130,
+        desc: 'Spicy marinated crispy paneer with creamy sauce and veggies.',
+        tag: 'Bestseller',
+        image: 'https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 103,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Mexicano',
+        price: 160,
+        desc: 'Spicy Mexican-style veg burger with sauce and capsicum.',
+        tag: 'Zesty',
+        image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 104,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Coleslaw Burger',
+        price: 150,
+        desc: 'Creamy coleslaw with fresh cabbage mix.',
+        tag: 'Creamy Crunch',
+        image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 105,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Schezwan Paneer',
+        price: 150,
+        desc: 'Spicy paneer burger with schezwan sauce and veggies.',
+        tag: 'Fiery Veg',
+        image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 106,
+        category: 'veg',
+        categoryLabel: 'Veg Burger',
+        name: 'Cheese Burst - Kids Burger',
+        price: 200,
+        desc: 'Super cheesy burger with soft bun and mild salsa sauce.',
+        tag: '🧒 Kid-Friendly!',
+        image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // 2. Non Veg Burger (5 items)
+      {
+        id: 201,
+        category: 'nonveg',
+        categoryLabel: 'Non Veg Burger',
+        name: 'Tikka The Burger',
+        price: 130,
+        desc: 'Marinated tandoori chicken with tangy sauce, onion, tomato, capsicum & spicy mayo.',
+        tag: 'Desi Favorite',
+        image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 202,
+        category: 'nonveg',
+        categoryLabel: 'Non Veg Burger',
+        name: 'Russian Chicken',
+        price: 140,
+        desc: 'Creamy salted chicken with special Russian sauce.',
+        tag: 'Rich & Creamy',
+        image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 203,
+        category: 'nonveg',
+        categoryLabel: 'Non Veg Burger',
+        name: 'Fire Chicken',
+        price: 150,
+        desc: 'Spicy marinated chicken with onion, capsicum, lettuce and smoky mayo.',
+        tag: '🔥 Spicy Hit',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 204,
+        category: 'nonveg',
+        categoryLabel: 'Non Veg Burger',
+        name: 'Crisp Chicken Crispy',
+        price: 180,
+        desc: 'Double crunchy chicken patty with tangy sauce and melted lettuce.',
+        tag: 'Double Crunch',
+        image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 205,
+        category: 'nonveg',
+        categoryLabel: 'Non Veg Burger',
+        name: 'Ande Ka Funda',
+        price: 100,
+        desc: 'Egg special burger with crispy sauce, onion and fresh veggies.',
+        tag: 'Egg Special',
+        image: 'https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // 3. Snacks (2 items)
+      {
+        id: 301,
+        category: 'snacks',
+        categoryLabel: 'Snacks',
+        name: 'Crispy Fries',
+        price: 90,
+        desc: 'Golden crispy salted fries.',
+        tag: 'All-Age Side',
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 302,
+        category: 'snacks',
+        categoryLabel: 'Snacks',
+        name: 'Crispy Chicken Nuggets',
+        price: 100,
+        desc: 'Bite-sized golden crispy chicken nuggets.',
+        tag: 'Crunchy Bites',
+        image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // 4. Extras (3 items)
+      {
+        id: 401,
+        category: 'extras',
+        categoryLabel: 'Extras',
+        name: 'Cheese Patty',
+        price: 60,
+        desc: 'Extra melted cheese patty add-on.',
+        tag: 'Add-On',
+        image: 'https://images.unsplash.com/photo-1619894991209-9f9694be045a?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 402,
+        category: 'extras',
+        categoryLabel: 'Extras',
+        name: 'Sauce',
+        price: 45,
+        desc: 'Extra signature dip / burger sauce.',
+        tag: 'Dip Add-On',
+        image: 'https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 403,
+        category: 'extras',
+        categoryLabel: 'Extras',
+        name: 'Egg',
+        price: 45,
+        desc: 'Extra freshly cooked egg add-on.',
+        tag: 'Protein Add-On',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    var CATEGORY_META = [
+      { key: 'veg', title: 'Veg Burger', subtitle: '100% Pure Veg Patties, Paneer & Kid-Friendly Cheese Burst' },
+      { key: 'nonveg', title: 'Non Veg Burger', subtitle: 'Juicy Tandoori Chicken, Double Crispy & Egg Specials' },
+      { key: 'snacks', title: 'Snacks', subtitle: 'Golden Sides to Pair with Your Burger' },
+      { key: 'extras', title: 'Extras', subtitle: 'Boost Your Burger with Extra Cheese, Sauce or Egg' }
+    ];
+
+    var cart = {};
+    var activeFilter = 'all';
+    var toastTimeout = null;
+
+    function formatRupees(amount) {
+      return '₹' + amount;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2200);
+    }
+
+    function getDietClass(item) {
+      if (item.category === 'nonveg') return 'nonveg';
+      if (item.name === 'Crispy Chicken Nuggets' || item.name === 'Egg') return 'nonveg';
+      return 'veg';
+    }
+
+    function renderMenu() {
+      var container = document.getElementById('menuContainer');
+      if (!container) return;
+
+      var blocksToRender = CATEGORY_META.filter(function (cat) {
+        return activeFilter === 'all' || activeFilter === cat.key;
+      });
+
+      container.innerHTML = blocksToRender.map(function (cat) {
+        var items = MENU_ITEMS.filter(function (item) {
+          return item.category === cat.key;
+        });
+
+        var cardsHtml = items.map(function (item) {
+          var dietClass = getDietClass(item);
+          var fallbackBg = dietClass === 'veg' ? '135d28' : 'd91e2a';
+          var fallbackUrl = 'https://placehold.co/600x400/' + fallbackBg + '/ffd23f?text=' + encodeURIComponent(item.name);
+
+          return (
+            '<article class="menu-card">' +
+              '<div class="menu-card-img">' +
+                '<span class="diet-mark ' + dietClass + '" title="' + (dietClass === 'veg' ? 'Vegetarian' : 'Non-Vegetarian') + '"></span>' +
+                '<span class="card-highlight-tag">' + escapeHtml(item.tag) + '</span>' +
+                '<img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" loading="lazy" onerror="this.src=\'' + fallbackUrl + '\'" />' +
+              '</div>' +
+              '<div class="menu-card-body">' +
+                '<h3>' + escapeHtml(item.name) + '</h3>' +
+                '<p>' + escapeHtml(item.desc) + '</p>' +
+                '<div class="menu-card-footer">' +
+                  '<span class="price-pill">' + formatRupees(item.price) + '</span>' +
+                  '<button type="button" class="add-btn" id="btn-item-' + item.id + '" onclick="addToCart(' + item.id + ')">+ Add to Order</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        return (
+          '<div class="category-block">' +
+            '<div class="category-header">' +
+              '<div class="category-title-pill">' + escapeHtml(cat.title) + '</div>' +
+              '<span class="category-sub">' + escapeHtml(cat.subtitle) + '</span>' +
+            '</div>' +
+            '<div class="menu-grid">' + cardsHtml + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      var item = MENU_ITEMS.find(function (m) { return m.id === id; });
+      if (item) {
+        showToast('Added ' + item.name + ' (' + formatRupees(item.price) + ')');
+      }
+
+      var btn = document.getElementById('btn-item-' + id);
+      if (btn) {
+        btn.textContent = '✓ Added';
+        btn.classList.add('flashed');
+        setTimeout(function () {
+          btn.textContent = '+ Add to Order';
+          btn.classList.remove('flashed');
+        }, 700);
+      }
+
+      renderCart();
+    }
+
+    function quickAddByName(name) {
+      var found = MENU_ITEMS.find(function (m) {
+        return m.name.toLowerCase() === name.toLowerCase();
+      });
+      if (found) {
+        addToCart(found.id);
+      }
+    }
+
+    function updateQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+      renderCart();
+    }
+
+    function getCartSummary() {
+      var entries = [];
+      var totalAmount = 0;
+      var totalCount = 0;
+
+      MENU_ITEMS.forEach(function (item) {
+        var qty = cart[item.id] || 0;
+        if (qty > 0) {
+          var lineTotal = item.price * qty;
+          totalAmount += lineTotal;
+          totalCount += qty;
+          entries.push({
+            item: item,
+            qty: qty,
+            lineTotal: lineTotal
+          });
+        }
+      });
+
+      return {
+        entries: entries,
+        totalAmount: totalAmount,
+        totalCount: totalCount
+      };
+    }
+
+    function renderCart() {
+      var listEl = document.getElementById('cartItemsList');
+      var totalEl = document.getElementById('cartTotalAmount');
+      var headerBadge = document.getElementById('headerCartCount');
+      var countLabel = document.getElementById('cartItemCountLabel');
+
+      var summary = getCartSummary();
+
+      if (headerBadge) headerBadge.textContent = summary.totalCount;
+      if (countLabel) countLabel.textContent = summary.totalCount + (summary.totalCount === 1 ? ' item' : ' items');
+      if (totalEl) totalEl.textContent = formatRupees(summary.totalAmount);
+
+      if (!listEl) return;
+
+      if (summary.entries.length === 0) {
+        listEl.innerHTML = '<p class="hint">Your cart is empty. Pick your favorite burgers or snacks from the menu above!</p>';
+        return;
+      }
+
+      listEl.innerHTML = summary.entries.map(function (entry) {
+        return (
+          '<div class="cart-row">' +
+            '<div class="cart-item-info">' +
+              '<strong>' + escapeHtml(entry.item.name) + '</strong>' +
+              '<span>' + escapeHtml(entry.item.categoryLabel) + ' • ' + formatRupees(entry.item.price) + ' each</span>' +
+            '</div>' +
+            '<div class="qty-group">' +
+              '<button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="updateQty(' + entry.item.id + ', -1)">−</button>' +
+              '<span style="min-width:20px;text-align:center;font-weight:800;">' + entry.qty + '</span>' +
+              '<button type="button" class="qty-btn" aria-label="Increase quantity" onclick="updateQty(' + entry.item.id + ', 1)">+</button>' +
+              '<strong style="min-width:56px;text-align:right;color:var(--red-badge);">' + formatRupees(entry.lineTotal) + '</strong>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function buildWhatsAppOrderText(name, phone, address, notes, summary) {
+      var lines = [
+        '🌙 *MOONLIGHT BURGERS — NEW ORDER*',
+        '_(100% Fresh • Starts from 1st December)_',
+        '',
+        '*Order Items:*'
+      ];
+
+      summary.entries.forEach(function (entry) {
+        lines.push('• ' + entry.qty + 'x ' + entry.item.name + ' [' + entry.item.categoryLabel + '] — ' + formatRupees(entry.lineTotal));
+      });
+
+      lines.push('');
+      lines.push('*Total Bill:* ' + formatRupees(summary.totalAmount));
+      lines.push('');
+      lines.push('*Customer Name:* ' + name);
+      lines.push('*Phone:* ' + phone);
+      lines.push('*Delivery Address:* ' + address);
+
+      if (notes) {
+        lines.push('*Custom Note (Exclusions/Prefs):* ' + notes);
+      }
+
+      return lines.join('\n');
+    }
+
+    function openOrderModal(title, subtitle, bodyText, waLink) {
+      var backdrop = document.getElementById('orderModal');
+      var heading = document.getElementById('modalHeading');
+      var sub = document.getElementById('modalSubtext');
+      var box = document.getElementById('waMessagePreview');
+      var anchor = document.getElementById('launchWaAnchor');
+
+      heading.textContent = title;
+      sub.textContent = subtitle;
+      box.textContent = bodyText;
+
+      if (waLink) {
+        anchor.style.display = 'inline-flex';
+        anchor.href = waLink;
+      } else {
+        anchor.style.display = 'none';
+      }
+
+      backdrop.classList.add('open');
+    }
+
+    function closeOrderModal() {
+      var backdrop = document.getElementById('orderModal');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMenu();
+      renderCart();
+
+      // Category Filter Buttons
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          renderMenu();
+        });
+      });
+
+      // Modal Close Handlers
+      var closeBtn = document.getElementById('closeModalBtn');
+      var backdrop = document.getElementById('orderModal');
+      if (closeBtn) closeBtn.addEventListener('click', closeOrderModal);
+      if (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) closeOrderModal();
+        });
+      }
+
+      // WhatsApp Order Form Submit
+      var orderForm = document.getElementById('whatsappOrderForm');
+      if (orderForm) {
+        orderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var summary = getCartSummary();
+          if (summary.entries.length === 0) {
+            openOrderModal(
+              'Your Cart is Empty!',
+              'Please add at least one burger, snack, or extra before placing your order.',
+              'Tip: Try our Shakahari (₹100), Tikka The Burger (₹130), or Cheese Burst - Kids Burger (₹200)!',
+              null
+            );
+            return;
+          }
+
+          var name = document.getElementById('custName').value.trim();
+          var phone = document.getElementById('custPhone').value.trim();
+          var address = document.getElementById('custAddress').value.trim();
+          var notes = document.getElementById('custNotes').value.trim();
+
+          var messageText = buildWhatsAppOrderText(name, phone, address, notes, summary);
+          var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(messageText);
+
+          openOrderModal(
+            'WhatsApp Order Ready!',
+            'Review your formatted order below and click Open WhatsApp to send it to 9824557353:',
+            messageText,
+            waUrl
+          );
+        });
+      }
+    });
+  </script>
+</body>
+</html>
